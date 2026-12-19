@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PixelReplay - 16x16 Pixel Art Studio</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">PR</span>
+          <div>
+            <h1>PixelReplay <span class="badge">16x16 DOM</span></h1>
+            <p class="subtitle">Pure Vanilla CSS Grid Studio with Undo/Redo &amp; Time-Lapse Replay</p>
+          </div>
+        </div>
+        <div class="status-pill" id="statusPill" role="status" aria-live="polite">
+          Ready to paint
+        </div>
+      </div>
+    </header>
+
+    <main class="container studio-layout">
+      <aside class="panel controls-panel" aria-label="Drawing tools and palette">
+        <section class="control-group" aria-labelledby="tools-heading">
+          <h2 id="tools-heading">Tools</h2>
+          <div class="tool-grid" role="group" aria-label="Drawing tool">
+            <button type="button" class="tool-btn is-active" data-tool="brush" aria-pressed="true">
+              Brush
+            </button>
+            <button type="button" class="tool-btn" data-tool="eraser" aria-pressed="false">
+              Eraser
+            </button>
+            <button type="button" class="tool-btn" data-tool="bucket" aria-pressed="false">
+              Fill Bucket
+            </button>
+          </div>
+        </section>
+
+        <section class="control-group" aria-labelledby="palette-heading">
+          <div class="group-header">
+            <h2 id="palette-heading">Color Palette</h2>
+            <label class="custom-color-label" for="customColorInput">
+              Custom
+              <input id="customColorInput" type="color" value="#38bdf8" aria-label="Custom color picker" />
+            </label>
+          </div>
+          <div id="paletteGrid" class="palette-grid" role="group" aria-label="Preset colors"></div>
+        </section>
+
+        <section class="control-group" aria-labelledby="history-heading">
+          <h2 id="history-heading">History</h2>
+          <div class="action-row">
+            <button type="button" id="undoBtn" class="btn btn-ghost" disabled>
+              Undo <span class="kbd">Ctrl+Z</span>
+            </button>
+            <button type="button" id="redoBtn" class="btn btn-ghost" disabled>
+              Redo <span class="kbd">Ctrl+Y</span>
+            </button>
+          </div>
+          <p class="meta-line" id="stackStats">Undo: 0 strokes | Redo: 0 | Actions: 0</p>
+        </section>
+
+        <section class="control-group" aria-labelledby="replay-heading">
+          <div class="group-header">
+            <h2 id="replay-heading">Time-Lapse Replay</h2>
+            <div class="speed-group" role="group" aria-label="Replay speed">
+              <button type="button" class="speed-btn is-active" data-speed="1" aria-pressed="true">
+                1x
+              </button>
+              <button type="button" class="speed-btn" data-speed="2" aria-pressed="false">
+                2x
+              </button>
+              <button type="button" class="speed-btn" data-speed="4" aria-pressed="false">
+                4x
+              </button>
+            </div>
+          </div>
+          <div class="action-row">
+            <button type="button" id="replayBtn" class="btn btn-primary" disabled>
+              Replay Artwork
+            </button>
+            <button type="button" id="stopReplayBtn" class="btn btn-ghost" hidden>
+              Stop
+            </button>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="replayProgressBar" class="progress-fill"></div>
+          </div>
+        </section>
+
+        <section class="control-group" aria-labelledby="board-heading">
+          <h2 id="board-heading">Canvas Actions</h2>
+          <div class="action-row">
+            <button type="button" id="exportPngBtn" class="btn btn-accent">Export PNG</button>
+            <button type="button" id="clearBoardBtn" class="btn btn-danger">Clear Board</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="panel canvas-panel" aria-labelledby="canvas-heading">
+        <div class="canvas-header">
+          <div>
+            <h2 id="canvas-heading">16x16 Pixel Grid</h2>
+            <p class="subtitle">Click or drag across cells. Artwork auto-saves to localStorage.</p>
+          </div>
+          <div class="active-color-chip">
+            <span id="activeColorSwatch" class="swatch-preview"></span>
+            <span id="activeColorLabel" class="mono-label">#38bdf8</span>
+          </div>
+        </div>
+
+        <div class="grid-frame">
+          <div
+            id="pixelGrid"
+            class="pixel-grid"
+            role="grid"
+            aria-label="16 by 16 pixel art grid"
+          ></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
